@@ -26,6 +26,10 @@ const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', '
 const fmt = (iso) => { const d = new Date(iso); return `${months[d.getMonth()]} ${d.getDate()}, ${d.getFullYear()}`; };
 const PREV = { labels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'], values: [3200, 3450, 3380, 3610, 3720, 3290, 3510] };
 const metricsByType = reportMetrics;
+const pdfs = {
+  'RPT-001': { href: '/reports/weekly-extraction-summary.pdf', label: 'Weekly Extraction Summary (PDF)' },
+  'RPT-003': { href: '/reports/personnel-shift-analysis.pdf', label: 'Personnel Shift Analysis (PDF, password required)' },
+};
 ---
 <BaseLayout title="Reports — Discover Mercury Mining Operations" variant="root">
   <div class="app">
@@ -93,6 +97,7 @@ const metricsByType = reportMetrics;
                         <span class="pagebtn export-report" data-id={r.id}>⭳</span>
                         <span class="pagebtn">✕</span>
                       </span>
+                      {pdfs[r.id] && <a class="pdflink" href={pdfs[r.id].href}>{pdfs[r.id].label}</a>}
                     </td>
                   </tr>
                 ))}

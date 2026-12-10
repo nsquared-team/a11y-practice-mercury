@@ -361,6 +361,8 @@ button.eqcard { font: inherit; color: inherit; cursor: pointer; }
 .previewstat__label { color: var(--text-muted); font-size: 0.78rem; }
 .previewstat__value { font-family: var(--mono); font-weight: 700; font-size: 1.25rem; }
 .savedactions { display: inline-flex; gap: 0.3rem; }
+.pdflink { display: block; width: fit-content; margin-top: 0.4rem; padding: 0.2rem 0; }
+.pdflink:focus-visible { outline: 2px solid var(--amber-bright) !important; outline-offset: 2px; }
 .togglegroup { display: inline-flex; gap: 0.25rem; }
 
 /* --- Misc ---------------------------------------------------------------- */
