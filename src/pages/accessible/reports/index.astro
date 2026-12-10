@@ -29,6 +29,9 @@ const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', '
 const fmt = (iso) => { const d = new Date(iso); return `${months[d.getMonth()]} ${d.getDate()}, ${d.getFullYear()}`; };
 const PREV = { labels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'], values: [3200, 3450, 3380, 3610, 3720, 3290, 3510] };
 const metricsByType = reportMetrics;
+const pdfs = {
+  'RPT-001': { href: '/accessible/reports/weekly-extraction-summary.pdf', label: 'Weekly Extraction Summary (PDF)' },
+};
 const pageTabs = [['builder', 'Report Builder'], ['saved', 'Saved Reports'], ['analytics', 'Analytics']];
 ---
 <BaseLayout title="Reports — Discover Mercury Mining Operations" variant="accessible">
@@ -115,6 +118,7 @@ const pageTabs = [['builder', 'Report Builder'], ['saved', 'Saved Reports'], ['a
                         <button type="button" class="pagebtn export-report" data-id={r.id} data-type={r.type} data-name={r.name} aria-label={`Export ${r.name}`}><span aria-hidden="true">⭳</span></button>
                         <button type="button" class="pagebtn delete-report" data-id={r.id} aria-label={`Delete ${r.name}`}><span aria-hidden="true">✕</span></button>
                       </span>
+                      {pdfs[r.id] && <a class="pdflink" href={pdfs[r.id].href}>{pdfs[r.id].label}</a>}
                     </td>
                   </tr>
                 ))}
